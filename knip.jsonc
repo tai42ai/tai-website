@@ -1,0 +1,9 @@
+{
+  // An export its own module uses is no unused code.
+  "ignoreExportsUsedInFile": true,
+  "ignoreDependencies": [
+    // The build loads both through `astro.config.mjs`, which a production run leaves unread.
+    "astro!",
+    "@tailwindcss/vite!",
+  ],
+}

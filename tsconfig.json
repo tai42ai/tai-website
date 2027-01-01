@@ -1,3 +1,7 @@
 {
-  "extends": "astro/tsconfigs/strict"
+  "extends": ["astro/tsconfigs/strict", "@tai42/lint/tsconfig"],
+  "compilerOptions": {
+    // Astro's base admits JavaScript files and leaves them unchecked.
+    "checkJs": true
+  }
 }

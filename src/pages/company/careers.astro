@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import NavBar from "../../components/NavBar.astro";
-import Footer from "../../components/Footer.astro";
-import Reveal from "../../components/Reveal.astro";
+import Footer from '../../components/Footer.astro';
+import NavBar from '../../components/NavBar.astro';
+import Reveal from '../../components/Reveal.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const prerender = true;
 ---
@@ -26,7 +26,8 @@ export const prerender = true;
 
         <Reveal delay={100}>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            We're a small, focused team building the open-source runtime agents run on — and BabelDag, our deterministic flow product on top of it.
+            We're a small, focused team building the open-source runtime agents run on — and
+            BabelDag, our deterministic flow product on top of it.
           </p>
         </Reveal>
       </div>
@@ -37,11 +38,10 @@ export const prerender = true;
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-8">
-            <h2 class="text-2xl sm:text-3xl font-bold text-black mb-4">
-              Open roles
-            </h2>
+            <h2 class="text-2xl sm:text-3xl font-bold text-black mb-4">Open roles</h2>
             <p class="text-charcoal/70 leading-relaxed mb-6 max-w-xl">
-              We're hiring across engineering and go-to-market. If you're excited about open source, agent infrastructure, or developer tools — we want to talk.
+              We're hiring across engineering and go-to-market. If you're excited about open source,
+              agent infrastructure, or developer tools — we want to talk.
             </p>
             <a
               href="/contact/"

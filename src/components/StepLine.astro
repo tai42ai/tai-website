@@ -17,10 +17,10 @@ export interface Step {
 interface Props {
   steps: Step[];
   /** Tag for the step titles, so each page keeps an unbroken heading order. */
-  headingLevel?: "h2" | "h3" | "h4";
+  headingLevel?: 'h2' | 'h3' | 'h4';
 }
 
-const { steps, headingLevel = "h3" } = Astro.props;
+const { steps, headingLevel = 'h3' } = Astro.props;
 
 const Heading = headingLevel;
 ---
@@ -29,34 +29,34 @@ const Heading = headingLevel;
   {steps.map((step, i) => {
     const number = i + 1;
     const last = number === steps.length;
-    return (
-      <li
-        class="reveal flex flex-col flex-1 lg:basis-0 lg:px-3"
-        style={`transition-delay: ${i * 60}ms`}
-      >
-        {/* Rail: the numbered node, then the line running on to the next node. */}
-        <div class="flex items-center mb-4">
-          <span class="shrink-0 w-9 h-9 rounded-full bg-crimson/10 text-crimson font-mono font-semibold flex items-center justify-center">
-            {number}
-          </span>
-          {!last && <span class="hidden lg:block ml-3 h-px flex-1 bg-gray-200"></span>}
-        </div>
+    return <li
+      class="reveal flex flex-col flex-1 lg:basis-0 lg:px-3"
+      style={`transition-delay: ${String(i * 60)}ms`}
+    >
+      {/* Rail: the numbered node, then the line running on to the next node. */}
+      <div class="flex items-center mb-4">
+        <span
+          class="shrink-0 w-9 h-9 rounded-full bg-crimson/10 text-crimson font-mono font-semibold flex items-center justify-center"
+        >
+          {number}
+        </span>
+        {!last && <span class="hidden lg:block ml-3 h-px flex-1 bg-gray-200"></span>}
+      </div>
 
-        {step.link ? (
-          <a
-            href={step.link}
-            class="card-hover flex-1 bg-white rounded-xl border border-gray-200 p-5 lg:p-6 block hover:border-crimson/30 transition-colors"
-          >
-            <Heading class="text-base font-bold text-black mb-2">{step.title}</Heading>
-            <p class="text-sm text-charcoal/70 leading-relaxed">{step.body}</p>
-          </a>
-        ) : (
-          <div class="flex-1 bg-white rounded-xl border border-gray-200 p-5 lg:p-6">
-            <Heading class="text-base font-bold text-black mb-2">{step.title}</Heading>
-            <p class="text-sm text-charcoal/70 leading-relaxed">{step.body}</p>
-          </div>
-        )}
-      </li>
-    );
+      {step.link ? (
+        <a
+          href={step.link}
+          class="card-hover flex-1 bg-white rounded-xl border border-gray-200 p-5 lg:p-6 block hover:border-crimson/30 transition-colors"
+        >
+          <Heading class="text-base font-bold text-black mb-2">{step.title}</Heading>
+          <p class="text-sm text-charcoal/70 leading-relaxed">{step.body}</p>
+        </a>
+      ) : (
+        <div class="flex-1 bg-white rounded-xl border border-gray-200 p-5 lg:p-6">
+          <Heading class="text-base font-bold text-black mb-2">{step.title}</Heading>
+          <p class="text-sm text-charcoal/70 leading-relaxed">{step.body}</p>
+        </div>
+      )}
+    </li>;
   })}
 </ol>

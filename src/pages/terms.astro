@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import NavBar from "../components/NavBar.astro";
-import Footer from "../components/Footer.astro";
-import Reveal from "../components/Reveal.astro";
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/NavBar.astro';
+import Reveal from '../components/Reveal.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = true;
 
@@ -27,9 +27,7 @@ export const prerender = true;
           </h1>
         </Reveal>
         <Reveal delay={100}>
-          <p class="text-sm text-charcoal/50 font-mono">
-            Effective date: August 2026
-          </p>
+          <p class="text-sm text-charcoal/50 font-mono">Effective date: August 2026</p>
         </Reveal>
       </div>
     </section>
@@ -43,7 +41,10 @@ export const prerender = true;
             <div>
               <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">1. Acceptance of terms</h2>
               <p class="text-charcoal/70 leading-relaxed">
-                By accessing or using any services provided by tai42 ("tai42," "we," "us"), including the tai42 open-source runtime, BabelDag, and any associated APIs, documentation, or websites (collectively, the "Services"), you agree to be bound by these terms. If you do not agree to these terms, you may not use the Services.
+                By accessing or using any services provided by tai42 ("tai42," "we," "us"),
+                including the tai42 open-source runtime, BabelDag, and any associated APIs,
+                documentation, or websites (collectively, the "Services"), you agree to be bound by
+                these terms. If you do not agree to these terms, you may not use the Services.
               </p>
             </div>
           </Reveal>
@@ -51,9 +52,15 @@ export const prerender = true;
           <!-- 2. The open-source runtime -->
           <Reveal>
             <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">2. The open-source runtime</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">
+                2. The open-source runtime
+              </h2>
               <p class="text-charcoal/70 leading-relaxed">
-                The tai42 runtime — the framework, plugin ecosystem, Studio UI, and CLI — is open source and licensed under the Apache License, Version 2.0. Your use of those components is governed by that license, including its warranty disclaimers and limitation of liability. You may self-host, modify, and distribute them under its terms.
+                The tai42 runtime — the framework, plugin ecosystem, Studio UI, and CLI — is open
+                source and licensed under the Apache License, Version 2.0. Your use of those
+                components is governed by that license, including its warranty disclaimers and
+                limitation of liability. You may self-host, modify, and distribute them under its
+                terms.
               </p>
             </div>
           </Reveal>
@@ -63,7 +70,10 @@ export const prerender = true;
             <div>
               <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">3. BabelDag</h2>
               <p class="text-charcoal/70 leading-relaxed">
-                BabelDag is a proprietary product, licensed separately — not under the open-source license that covers the runtime. Access to it, and the terms of that access, are agreed with tai42 directly. You may not copy, redistribute, or reverse-engineer it except as that separate license permits.
+                BabelDag is a proprietary product, licensed separately — not under the open-source
+                license that covers the runtime. Access to it, and the terms of that access, are
+                agreed with tai42 directly. You may not copy, redistribute, or reverse-engineer it
+                except as that separate license permits.
               </p>
             </div>
           </Reveal>
@@ -71,9 +81,16 @@ export const prerender = true;
           <!-- 4. Intellectual property -->
           <Reveal>
             <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">4. Intellectual property</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">
+                4. Intellectual property
+              </h2>
               <p class="text-charcoal/70 leading-relaxed">
-                You retain all ownership rights to your code, data, agent configurations, and the flows you author. Tai42 retains all intellectual property rights in and to the runtime software, the BabelDag software, algorithms, documentation, and all other aspects of the Services, subject to the open-source license that governs the runtime. Nothing in these terms transfers ownership of either party's pre-existing intellectual property.
+                You retain all ownership rights to your code, data, agent configurations, and the
+                flows you author. Tai42 retains all intellectual property rights in and to the
+                runtime software, the BabelDag software, algorithms, documentation, and all other
+                aspects of the Services, subject to the open-source license that governs the
+                runtime. Nothing in these terms transfers ownership of either party's pre-existing
+                intellectual property.
               </p>
             </div>
           </Reveal>
@@ -83,7 +100,30 @@ export const prerender = true;
             <div>
               <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">5. Data handling</h2>
               <p class="text-charcoal/70 leading-relaxed">
-                This website's analytics are aggregate and set no cookies, and the site has no forms: what you write to <a href="mailto:contact@tai42.ai" class="font-medium text-crimson hover:text-burgundy transition-colors">contact@tai42.ai</a> or <a href="mailto:builders@tai42.ai" class="font-medium text-crimson hover:text-burgundy transition-colors">builders@tai42.ai</a> arrives in a group mailbox and is used only to reply to you and to schedule a conversation. The open-source runtime runs on your own infrastructure when you self-host it — your prompts, payloads, and data then never reach tai42's servers. The hosted BabelDag platform runs in a private, dedicated, EU-hosted tenant your team operates, under the separate agreement covering that tenant. For details, see our <a href="/privacy/" class="font-medium text-crimson hover:text-burgundy transition-colors">privacy policy</a>.
+                This website's analytics are aggregate and set no cookies, and the site has no
+                forms: what you write to
+                <a
+                  href="mailto:contact@tai42.ai"
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >contact@tai42.ai</a
+                >
+                or
+                <a
+                  href="mailto:builders@tai42.ai"
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >builders@tai42.ai</a
+                >
+                arrives in a group mailbox and is used only to reply to you and to schedule a
+                conversation. The open-source runtime runs on your own infrastructure when you
+                self-host it — your prompts, payloads, and data then never reach tai42's servers.
+                The hosted BabelDag platform runs in a private, dedicated, EU-hosted tenant your
+                team operates, under the separate agreement covering that tenant. For details, see
+                our
+                <a
+                  href="/privacy/"
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >privacy policy</a
+                >.
               </p>
             </div>
           </Reveal>
@@ -91,9 +131,17 @@ export const prerender = true;
           <!-- 6. Limitation of liability -->
           <Reveal>
             <div>
-              <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">6. Limitation of liability</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">
+                6. Limitation of liability
+              </h2>
               <p class="text-charcoal/70 leading-relaxed">
-                To the maximum extent permitted by applicable law, tai42 and its officers, directors, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses resulting from your use of or inability to use the Services. The Services are provided "as-is" and "as-available" without warranties of any kind, except as expressly stated in a separate written agreement.
+                To the maximum extent permitted by applicable law, tai42 and its officers,
+                directors, employees, and agents shall not be liable for any indirect, incidental,
+                special, consequential, or punitive damages, or any loss of profits or revenues,
+                whether incurred directly or indirectly, or any loss of data, use, goodwill, or
+                other intangible losses resulting from your use of or inability to use the Services.
+                The Services are provided "as-is" and "as-available" without warranties of any kind,
+                except as expressly stated in a separate written agreement.
               </p>
             </div>
           </Reveal>
@@ -103,7 +151,10 @@ export const prerender = true;
             <div>
               <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">7. Changes to terms</h2>
               <p class="text-charcoal/70 leading-relaxed">
-                Tai42 reserves the right to modify these terms at any time. We will notify you of material changes by posting the updated terms on our website and updating the effective date above. Your continued use of the Services after such changes constitutes your acceptance of the revised terms.
+                Tai42 reserves the right to modify these terms at any time. We will notify you of
+                material changes by posting the updated terms on our website and updating the
+                effective date above. Your continued use of the Services after such changes
+                constitutes your acceptance of the revised terms.
               </p>
             </div>
           </Reveal>
@@ -113,7 +164,9 @@ export const prerender = true;
             <div>
               <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">8. Trademarks</h2>
               <p class="text-charcoal/70 leading-relaxed">
-                Tai42, the tai42 logo, and BabelDag are marks of tai42. The Apache-2.0 license covering the runtime grants no rights to these marks; you may not use them except to accurately describe the origin of the software.
+                Tai42, the tai42 logo, and BabelDag are marks of tai42. The Apache-2.0 license
+                covering the runtime grants no rights to these marks; you may not use them except to
+                accurately describe the origin of the software.
               </p>
             </div>
           </Reveal>
@@ -123,7 +176,13 @@ export const prerender = true;
             <div>
               <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">9. Provider</h2>
               <p class="text-charcoal/70 leading-relaxed">
-                Tai42 is currently operated by its founders. A corporate entity will be designated upon incorporation, and these terms will be updated to name it. Questions: <a href="mailto:contact@tai42.ai" class="font-medium text-crimson hover:text-burgundy transition-colors">contact@tai42.ai</a>.
+                Tai42 is currently operated by its founders. A corporate entity will be designated
+                upon incorporation, and these terms will be updated to name it. Questions:
+                <a
+                  href="mailto:contact@tai42.ai"
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >contact@tai42.ai</a
+                >.
               </p>
             </div>
           </Reveal>
@@ -134,7 +193,11 @@ export const prerender = true;
               <h2 class="text-xl sm:text-2xl font-bold text-black mb-4">10. Contact</h2>
               <p class="text-charcoal/70 leading-relaxed">
                 For questions about these terms, please contact us at
-                <a href="mailto:contact@tai42.ai" class="font-medium text-crimson hover:text-burgundy transition-colors">contact@tai42.ai</a>.
+                <a
+                  href="mailto:contact@tai42.ai"
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >contact@tai42.ai</a
+                >.
               </p>
             </div>
           </Reveal>

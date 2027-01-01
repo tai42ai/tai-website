@@ -1,34 +1,37 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* ── Clinical Light-Mode Palette ── */
-  --color-white: #FFFFFF;
-  --color-gray-50: #F9FAFB;
-  --color-gray-100: #F3F4F6;
-  --color-gray-200: #E5E7EB;
-  --color-gray-300: #D1D5DB;
-  --color-gray-400: #9CA3AF;
+  --color-white: #ffffff;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
   --color-black: #000000;
   --color-charcoal: #111827;
 
   /* ── Accent — Crimson / Burgundy ── */
-  --color-crimson: #DC143C;
+  --color-crimson: #dc143c;
   --color-burgundy: #800020;
 
   /* ── Semantic ── */
-  --color-success: #10B981;
-  --color-error: #EF4444;
+  --color-success: #10b981;
+  --color-error: #ef4444;
 
   /* ── Typography ── */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
 
   /* ── Breakpoints ── */
   --breakpoint-3xl: 2560px;
 }
 
 /* ── Heading typography ── */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   letter-spacing: -0.03em;
   font-feature-settings: 'cv01', 'cv02';
 }
@@ -62,7 +65,9 @@ h1, h2, h3, h4 {
   .reveal {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
   }
 
   .reveal.is-visible {
@@ -78,7 +83,10 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: no-preference) {
   /* Button hover/focus */
   .btn-hover {
-    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      transform 0.15s ease,
+      box-shadow 0.2s ease;
   }
   .btn-hover:hover {
     transform: translateY(-1px);
@@ -90,7 +98,9 @@ h1, h2, h3, h4 {
 
   /* Card hover */
   .card-hover {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
   }
   .card-hover:hover {
     transform: translateY(-4px);
@@ -119,7 +129,9 @@ dialog[open] {
 
 @media (prefers-reduced-motion: no-preference) {
   dialog {
-    transition: opacity 0.3s ease, transform 0.3s ease,
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
       overlay 0.3s ease allow-discrete,
       display 0.3s ease allow-discrete;
   }
@@ -139,7 +151,8 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   dialog::backdrop {
-    transition: background-color 0.3s ease,
+    transition:
+      background-color 0.3s ease,
       backdrop-filter 0.3s ease,
       overlay 0.3s ease allow-discrete,
       display 0.3s ease allow-discrete;

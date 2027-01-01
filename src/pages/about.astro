@@ -1,42 +1,25 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import NavBar from "../components/NavBar.astro";
-import Footer from "../components/Footer.astro";
-import Reveal from "../components/Reveal.astro";
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/NavBar.astro';
+import { OPEN_SOURCE_CONTRACT } from '../components/open-source-contract';
+import ReadinessReportCta from '../components/ReadinessReportCta.astro';
+import Reveal from '../components/Reveal.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = true;
 
-// The agent roster section is built but not rendered while AGENT_ROSTER is
-// empty. To publish it: add entries to AGENT_ROSTER (each an agent and an
-// owner role, never a person's name), then set SHOW_AGENT_ROSTER to true.
-const SHOW_AGENT_ROSTER = false;
-
-// Band rhythm: the page alternates bg-white / bg-gray-50. The gated roster is
-// one extra band (gray, under the white section above it), so the CTA below
-// takes its fill from the flag — flipping it keeps the alternation.
-const BAND_CTA = SHOW_AGENT_ROSTER ? "bg-white" : "bg-gray-50";
-
-const AGENT_ROSTER: { agent: string; owner: string }[] = [];
-
 const LAYERS = [
   {
-    title: "The open-source runtime.",
-    body:
-      // The closing sentence is the open-source contract, byte-identical to
-      // the footer's and to the /open-source blockquote. It stands on its own:
-      // the "The one-sentence contract:" lead-in is a working label (4d), so it
-      // does not render.
-      "The engine underneath everything we do is public: read the code, run it on your own infrastructure, extend it. It exists so that a small company can be deep tech an enterprise can rely on — you don't have to take our word for what the engine does. Permissions, audit, and delegated access are part of the open core, because governance is the product, not the paywall. Tai42 builds and runs its business on this runtime; the code is open; the company sells the hosted platform and enterprise layer on top — never a different core.",
+    title: 'The open-source runtime.',
+    body: `The engine underneath everything we do is public: read the code, run it on your own infrastructure, extend it. It exists so that a small company can be deep tech an enterprise can rely on — you don't have to take our word for what the engine does. Permissions, audit, and delegated access are part of the open core, because governance is the product, not the paywall. ${OPEN_SOURCE_CONTRACT}`,
   },
   {
-    title: "BabelDag, the platform.",
-    body:
-      "Built on that runtime and operated by us: the deterministic flow engine, the visual builder, the governance layer, and the optimizer that watches live behavior and compiles it into fast, cheap, deterministic flows. Delivered as a private, dedicated tenant your team operates — your keys, any model, your data in your tenant. One rule makes it safe: the AI has no tools. Models write, interpret, and propose; only flows touch data, systems, and money.",
+    title: 'BabelDag, the platform.',
+    body: 'Built on that runtime and operated by us: the deterministic flow engine, the visual builder, the governance layer, and the optimizer that watches live behavior and compiles it into fast, cheap, deterministic flows. Delivered as a private, dedicated tenant your team operates — your keys, any model, your data in your tenant. One rule makes it safe: the AI has no tools. Models write, interpret, and propose; only flows touch data, systems, and money.',
   },
   {
-    title: "The engagements.",
-    body:
-      "We take your working demo to a production application — the readiness review, the gate, the build, acceptance you verify, a license only if you keep it. Deterministic where money moves, AI where judgment is needed, humans at a named handful of decisions. What you keep is a running application on your tenant, your flows as configuration, and us on call for the hard parts.",
+    title: 'The engagements.',
+    body: 'We take your working demo to a production application — the readiness review, the gate, the build, acceptance you verify, a license only if you keep it. Deterministic where money moves, AI where judgment is needed, humans at a named handful of decisions. What you keep is a running application on your tenant, your flows as configuration, and us on call for the hard parts.',
   },
 ];
 ---
@@ -58,17 +41,15 @@ const LAYERS = [
         </Reveal>
         <Reveal delay={100}>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            Business automation used to mean quarters of consultants modeling
-            workflows. Tai42 introduces the self-driving company — business
-            functions that run themselves as production applications, humans at
-            the named decisions. The industry's own evidence says raw autonomy
-            fails and structured autonomy works — in Carnegie Mellon's benchmark
-            of real workplace tasks the best agents completed under a third; MIT
-            found most enterprise pilots never touched the P&amp;L; Anthropic's
-            Project Vend turned a loss into a profit purely by adding oversight
-            structure. That is why, in the applications we build, the AI has no
-            tools and humans sit at the named decisions: we sell the structure,
-            and we hold ourselves to the same standard.
+            Business automation used to mean quarters of consultants modeling workflows. Tai42
+            introduces the self-driving company — business functions that run themselves as
+            production applications, humans at the named decisions. The industry's own evidence says
+            raw autonomy fails and structured autonomy works — in Carnegie Mellon's benchmark of
+            real workplace tasks the best agents completed under a third; MIT found most enterprise
+            pilots never touched the P&amp;L; Anthropic's Project Vend turned a loss into a profit
+            purely by adding oversight structure. That is why, in the applications we build, the AI
+            has no tools and humans sit at the named decisions: we sell the structure, and we hold
+            ourselves to the same standard.
           </p>
         </Reveal>
       </div>
@@ -84,25 +65,21 @@ const LAYERS = [
         </Reveal>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          {LAYERS.map((layer, i) => (
-            <Reveal delay={100 + i * 75}>
-              <div class="card-hover bg-white rounded-xl border border-gray-200 p-6 lg:p-8 h-full">
-                <h3 class="text-xl font-bold text-black mb-3">{layer.title}</h3>
-                <p class="text-charcoal/70 leading-relaxed">{layer.body}</p>
-              </div>
-            </Reveal>
-          ))}
+          {LAYERS.map((layer, i) => <Reveal delay={100 + i * 75}>
+            <div class="card-hover bg-white rounded-xl border border-gray-200 p-6 lg:p-8 h-full">
+              <h3 class="text-xl font-bold text-black mb-3">{layer.title}</h3>
+              <p class="text-charcoal/70 leading-relaxed">{layer.body}</p>
+            </div>
+          </Reveal>)}
         </div>
 
         <Reveal delay={325}>
           <p class="max-w-3xl mt-10 lg:mt-12 text-lg text-charcoal/70 leading-relaxed">
             <strong class="font-semibold text-black">Why the layers are separate.</strong>
-            So each one can make you a promise the others don't depend on. You
-            can verify the engine without trusting us — the code is public. You
-            can run your operations without sharing them — your tenant is
-            private. And you can start without committing — engagements are
-            short and end at gates you verify. Three layers, three independent
-            guarantees.
+            So each one can make you a promise the others don't depend on. You can verify the engine
+            without trusting us — the code is public. You can run your operations without sharing
+            them — your tenant is private. And you can start without committing — engagements are
+            short and end at gates you verify. Three layers, three independent guarantees.
           </p>
         </Reveal>
       </div>
@@ -116,54 +93,18 @@ const LAYERS = [
             How we hold ourselves to it
           </h2>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            Every function we automate for a client, we run inside tai42 — our
-            product management, our operations, our own company. Our org chart
-            lists our agents next to our humans, each agent with a human owner.
-            We publish no number we haven't measured on a live delivery. We claim
-            no certification we can't hand over. And every role here, including
-            the founders', ends with the same clause: …until a flow can do it.
-            When we say production-grade, we mean: we live here.
+            Every function we automate for a client, we run inside tai42 — our product management,
+            our operations, our own company. Our org chart lists our agents next to our humans, each
+            agent with a human owner. We publish no number we haven't measured on a live delivery.
+            We claim no certification we can't hand over. And every role here, including the
+            founders', ends with the same clause: …until a flow can do it. When we say
+            production-grade, we mean: we live here.
           </p>
         </Reveal>
       </div>
     </section>
 
-    {/* The agent roster — hidden until AGENT_ROSTER is populated */}
-    {SHOW_AGENT_ROSTER && (
-      <section class="bg-gray-50 py-20 lg:py-24">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">
-              The agent roster — how tai42 runs on itself
-            </h2>
-            <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-8">
-              <ul class="space-y-3">
-                {AGENT_ROSTER.map((entry) => (
-                  <li class="flex flex-wrap items-baseline gap-2 text-charcoal/70">
-                    <span class="font-semibold text-black">{entry.agent}</span>
-                    <span>— owner: {entry.owner}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    )}
-
-    <!-- CTA -->
-    <section class={`${BAND_CTA} py-20 lg:py-24`}>
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <a
-            href="/contact/"
-            class="btn-hover inline-flex items-center justify-center bg-crimson text-white hover:bg-burgundy rounded-lg px-8 py-3.5 font-semibold transition-colors"
-          >
-            Get your production readiness report
-          </a>
-        </Reveal>
-      </div>
-    </section>
+    <ReadinessReportCta />
   </main>
 
   <Footer />
