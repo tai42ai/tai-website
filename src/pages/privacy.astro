@@ -175,32 +175,16 @@ export const prerender = true;
           </h2>
         </Reveal>
         <Reveal delay={100}>
-          <div class="text-charcoal/70 leading-relaxed max-w-3xl">
-            <p>The plugin connects Claude Code to a tai42 server that you choose.</p>
-            <ul class="my-6 space-y-3 list-disc pl-5">
-              <li>
-                <strong class="font-semibold text-black">What it asks for:</strong> the address of
-                your server, and an API key if you use one.
-              </li>
-              <li>
-                <strong class="font-semibold text-black">Where it goes:</strong>
-                your key and your requests go only to the server you entered, and to wherever that
-                server redirects them. If you sign in with the browser, you do that on that server's
-                own sign-in page, or with the sign-in provider it uses, for example Google.
-              </li>
-              <li>
-                <strong class="font-semibold text-black">What we get:</strong>
-                nothing from the plugin: it sends no data to us, and it counts no usage. Once it is
-                in Claude's directory, Anthropic shows us totals, such as how many people use it and
-                how often it fails.
-              </li>
-              <li>
-                <strong class="font-semibold text-black">Who runs the server:</strong> whoever runs
-                it decides what it stores. If that isn't you, ask them.
-              </li>
-            </ul>
-            <p>If we host your server for you, your agreement with us applies.</p>
-          </div>
+          <p class="text-charcoal/70 leading-relaxed max-w-3xl">
+            The plugin connects Claude Code to a tai42 server that you choose. It asks for the
+            address of that server, and an API key if you use one. Your key and your requests go
+            only to that server, and to wherever it redirects them. If you sign in with the browser,
+            you do so on the server&rsquo;s own sign-in page, or with the sign-in provider it uses,
+            such as Google. The plugin sends us nothing and counts no usage; once it is in
+            Claude&rsquo;s directory, Anthropic shows us totals, such as how many people use it and
+            how often it fails. Whoever runs the server decides what it stores. If that isn&rsquo;t
+            you, ask them; if we host it for you, your agreement with us applies.
+          </p>
         </Reveal>
         <Reveal delay={200}>
           <p class="mt-6 text-charcoal/70 leading-relaxed max-w-3xl">
