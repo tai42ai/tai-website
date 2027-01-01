@@ -1,39 +1,15 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import NavBar from "../components/NavBar.astro";
-import Footer from "../components/Footer.astro";
-import Reveal from "../components/Reveal.astro";
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/NavBar.astro';
+import { OPEN_SOURCE_CONTRACT } from '../components/open-source-contract';
+import Reveal from '../components/Reveal.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = true;
 
-// The open/commercial boundary table is built but not rendered. Set this to
-// true to bring the whole section back — nothing else has to change.
-const SHOW_BOUNDARY_TABLE = false;
-
-// Band rhythm: the page alternates bg-white / bg-gray-50. The gated table is
-// one extra band, so the sections after it take their fill from the flag —
-// flipping it keeps the alternation instead of doubling a fill.
-const BAND_PROMISE = SHOW_BOUNDARY_TABLE ? "bg-white" : "bg-gray-50";
-const BAND_HOW_WE_RUN = SHOW_BOUNDARY_TABLE ? "bg-gray-50" : "bg-white";
-const BAND_ACTIONS = BAND_PROMISE;
-
-const DOCS_URL = "https://docs.tai42.ai";
-const GITHUB_ORG_URL = "https://github.com/tai42ai";
-const GITHUB_DISCUSSIONS_URL = "https://github.com/orgs/tai42ai/discussions";
-
-// One item per line per cell.
-const OPEN_ROWS = [
-  "the engine",
-  "self-hosting",
-  "permissions, audit, delegated access",
-];
-
-const COMMERCIAL_ROWS = [
-  "managed private tenants",
-  "the visual builder and optimizer as an operated service",
-  "delivery guarantees and acceptance-backed engagements",
-  "support",
-];
+const DOCS_URL = 'https://docs.tai42.ai';
+const GITHUB_ORG_URL = 'https://github.com/tai42ai';
+const GITHUB_DISCUSSIONS_URL = 'https://github.com/orgs/tai42ai/discussions';
 ---
 
 <BaseLayout
@@ -52,19 +28,15 @@ const COMMERCIAL_ROWS = [
           </h1>
         </Reveal>
         <Reveal delay={100}>
-          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">
-            Why we did it
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">Why we did it</h2>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            Everything we build runs on one engine — our own company included.
-            That engine is public, under the Apache-2.0 license: read it, run it
-            on your own infrastructure, take it, change it, build on it. We did
-            this for three reasons. Trust: a small company can be deep tech an
-            enterprise relies on only if you don't have to take our word for
-            what the engine does. Honesty: we say the AI has no tools and money
-            moves only through verified flows — the code is how you check. And a
-            foundation for others: the runtime is the on-ramp for builders who
-            will one day serve their own clients on our platform, and the
+            Everything we build runs on one engine — our own company included. That engine is
+            public, under the Apache-2.0 license: read it, run it on your own infrastructure, take
+            it, change it, build on it. We did this for three reasons. Trust: a small company can be
+            deep tech an enterprise relies on only if you don't have to take our word for what the
+            engine does. Honesty: we say the AI has no tools and money moves only through verified
+            flows — the code is how you check. And a foundation for others: the runtime is the
+            on-ramp for builders who will one day serve their own clients on our platform, and the
             backbone everything we operate stands on.
           </p>
         </Reveal>
@@ -75,21 +47,26 @@ const COMMERCIAL_ROWS = [
     <section class="bg-gray-50 py-20 lg:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">
-            What it is
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">What it is</h2>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            An open-source runtime for MCP tools, agents, and workflows — the
-            server that runs them: where tools live, who may call them, what
-            happens when one needs OAuth, a schedule, or a human sign-off.
-            Permissions, audit, and delegated access are part of the open core,
+            An open-source runtime for MCP tools, agents, and workflows — the server that runs them:
+            where tools live, who may call them, what happens when one needs OAuth, a schedule, or a
+            human sign-off. Permissions, audit, and delegated access are part of the open core,
             because governance is the product, not the paywall.
           </p>
           <p class="mt-6 text-lg text-charcoal/70 leading-relaxed">
             Links:
-            <a href={DOCS_URL} class="font-medium text-crimson hover:text-burgundy transition-colors">Docs</a>
+            <a
+              href={DOCS_URL}
+              class="font-medium text-crimson hover:text-burgundy transition-colors"
+              >Docs</a
+            >
             ·
-            <a href={GITHUB_ORG_URL} class="font-medium text-crimson hover:text-burgundy transition-colors">GitHub</a>
+            <a
+              href={GITHUB_ORG_URL}
+              class="font-medium text-crimson hover:text-burgundy transition-colors"
+              >GitHub</a
+            >
           </p>
         </Reveal>
       </div>
@@ -99,90 +76,54 @@ const COMMERCIAL_ROWS = [
     <section class="bg-white py-20 lg:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <blockquote class="border-l-2 border-crimson/30 pl-5 text-xl text-charcoal/80 leading-relaxed">Tai42 builds and runs its business on this runtime; the code is open; the company sells the hosted platform and enterprise layer on top — never a different core.</blockquote>
+          <blockquote
+            class="border-l-2 border-crimson/30 pl-5 text-xl text-charcoal/80 leading-relaxed"
+          >
+            {OPEN_SOURCE_CONTRACT}
+          </blockquote>
         </Reveal>
       </div>
     </section>
 
-    {/* What's open, what's commercial — hidden while SHOW_BOUNDARY_TABLE is false */}
-    {SHOW_BOUNDARY_TABLE && (
-      <section class="bg-gray-50 py-20 lg:py-24">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <h2 class="text-3xl sm:text-4xl font-bold text-black mb-8">
-              What's open, what's commercial
-            </h2>
-            <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-gray-200">
-                    <th class="w-1/2 px-6 py-4 text-sm font-bold text-black align-top">
-                      Open — the runtime, free forever
-                    </th>
-                    <th class="w-1/2 px-6 py-4 text-sm font-bold text-black align-top border-l border-gray-200">
-                      Commercial — BabelDag, the platform
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="px-6 py-5 align-top">
-                      <ul class="space-y-2.5 text-sm text-charcoal/70">
-                        {OPEN_ROWS.map((row) => <li>{row}</li>)}
-                      </ul>
-                    </td>
-                    <td class="px-6 py-5 align-top border-l border-gray-200">
-                      <ul class="space-y-2.5 text-sm text-charcoal/70">
-                        {COMMERCIAL_ROWS.map((row) => <li>{row}</li>)}
-                      </ul>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    )}
-
     <!-- What we promise about it -->
-    <section class={`${BAND_PROMISE} py-20 lg:py-24`}>
+    <section class="bg-gray-50 py-20 lg:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">
-            What we promise about it
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">What we promise about it</h2>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            The license stays what it is — no relicensing, no moving the line.
-            Nothing we call open is anything less than open. The runtime we
-            publish is the runtime we run.
+            The license stays what it is — no relicensing, no moving the line. Nothing we call open
+            is anything less than open. The runtime we publish is the runtime we run.
           </p>
         </Reveal>
       </div>
     </section>
 
     <!-- How we run it -->
-    <section class={`${BAND_HOW_WE_RUN} py-20 lg:py-24`}>
+    <section class="bg-white py-20 lg:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">
-            How we run it
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">How we run it</h2>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            We answer issues weekly, in batches, because our engineers' first job
-            is shipping client systems on this same runtime — that's the point:
-            this isn't a showcase repo, it's the thing we bet our own delivery
-            on. Questions and proposals:
-            <a href={GITHUB_DISCUSSIONS_URL} class="font-medium text-crimson hover:text-burgundy transition-colors">GitHub Discussions</a>.
-            Install from PyPI; start at
-            <a href={DOCS_URL} class="font-medium text-crimson hover:text-burgundy transition-colors">the docs</a>.
+            We answer issues weekly, in batches, because our engineers' first job is shipping client
+            systems on this same runtime — that's the point: this isn't a showcase repo, it's the
+            thing we bet our own delivery on. Questions and proposals:
+            <a
+              href={GITHUB_DISCUSSIONS_URL}
+              class="font-medium text-crimson hover:text-burgundy transition-colors"
+              >GitHub Discussions</a
+            >. Install from PyPI; start at
+            <a
+              href={DOCS_URL}
+              class="font-medium text-crimson hover:text-burgundy transition-colors"
+              >the docs</a
+            >.
           </p>
         </Reveal>
       </div>
     </section>
 
     <!-- Actions -->
-    <section class={`${BAND_ACTIONS} py-20 lg:py-24`}>
+    <section class="bg-gray-50 py-20 lg:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">

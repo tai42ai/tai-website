@@ -1,7 +1,7 @@
 ---
-import "@fontsource-variable/inter";
-import "@fontsource-variable/geist-mono";
-import "../styles/globals.css";
+import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/geist-mono/index.css';
+import '../styles/globals.css';
 
 interface Props {
   title?: string;
@@ -10,12 +10,12 @@ interface Props {
 }
 
 const {
-  title = "Tai42 — we take AI from demo to production",
+  title = 'Tai42 — we take AI from demo to production',
   description = "Tai42 turns fragile AI demos into production systems that don't fall over — deterministic where money changes hands, intelligent where judgment is needed.",
   noindex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site?.href || "https://tai42.ai";
+const siteUrl = Astro.site?.href ?? 'https://tai42.ai';
 const ogImage = `${siteUrl}og-image.png`;
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---

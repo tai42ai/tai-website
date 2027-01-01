@@ -11,7 +11,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "typecheck": "astro check",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check .",
+    "knip": "knip",
+    "knip:production": "knip --production"
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "^5.2.7",
@@ -21,7 +26,29 @@
     "tailwindcss": "^4.2.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.2",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "0.9.12",
+    "@tai42/lint": "0.1.0",
+    "@types/node": "24.19.5",
+    "astro-eslint-parser": "3.2.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "knip": "6.59.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3"
+  },
+  "//": {
+    "overrides": {
+      "eslint-plugin-jsx-a11y": "Declares ESLint up to 9 as its peer and runs under 10; npm refuses the install without.",
+      "@napi-rs/wasm-runtime": "`astro check` fails under npm's own pick of `@emnapi/runtime`: \"convertToTsx is not a function\"."
+    }
+  },
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "@napi-rs/wasm-runtime": {
+      "@emnapi/runtime": "2.0.0-beta.3"
+    }
   }
 }

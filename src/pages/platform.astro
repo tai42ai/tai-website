@@ -1,17 +1,12 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import NavBar from "../components/NavBar.astro";
-import Footer from "../components/Footer.astro";
-import Reveal from "../components/Reveal.astro";
-import ScreenshotSlot from "../components/ScreenshotSlot.astro";
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/NavBar.astro';
+import Reveal from '../components/Reveal.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 export const prerender = true;
 
-const DOCS_URL = "https://docs.tai42.ai";
-
-// The three product screenshots are not in the repo yet. Each slot below keeps
-// its real path and alt text; drop the file into /public/images/platform/ and
-// set `show` to true on that one instance to publish it.
+const DOCS_URL = 'https://docs.tai42.ai';
 ---
 
 <BaseLayout
@@ -31,9 +26,9 @@ const DOCS_URL = "https://docs.tai42.ai";
         </Reveal>
         <Reveal delay={100}>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            The platform every tai42 application runs on — built on our
-            open-source runtime, delivered as a private tenant your team
-            operates, or self-hosted on your own infrastructure.
+            The platform every tai42 application runs on — built on our open-source runtime,
+            delivered as a private tenant your team operates, or self-hosted on your own
+            infrastructure.
           </p>
         </Reveal>
       </div>
@@ -43,16 +38,12 @@ const DOCS_URL = "https://docs.tai42.ai";
     <section class="pb-20 lg:pb-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">
-            What it runs
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">What it runs</h2>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            Not workflow runs — running operations. A BabelDag application is a
-            long-lived machine: it waits, asks a customer or a colleague
-            something, sleeps for a day, wakes on the reply, takes a payment
-            that cannot be faked, and hands the hard cases to a human — holding
-            identity, context, and commitments across restarts and days of
-            silence.
+            Not workflow runs — running operations. A BabelDag application is a long-lived machine:
+            it waits, asks a customer or a colleague something, sleeps for a day, wakes on the
+            reply, takes a payment that cannot be faked, and hands the hard cases to a human —
+            holding identity, context, and commitments across restarts and days of silence.
           </p>
         </Reveal>
       </div>
@@ -62,9 +53,7 @@ const DOCS_URL = "https://docs.tai42.ai";
     <section class="bg-gray-50 py-20 lg:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-10 lg:mb-14">
-            What you get
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-10 lg:mb-14">What you get</h2>
         </Reveal>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
@@ -75,21 +64,15 @@ const DOCS_URL = "https://docs.tai42.ai";
                 Deterministic where it matters, generative where it's wanted.
               </h3>
               <p class="text-charcoal/70 leading-relaxed">
-                Every application is split in two: explicit flows own the facts,
-                the actions, and the money — prices, lookups, routing,
-                commitments; models own the language — interpreting, phrasing,
-                proposing. The AI has no tools: it cannot fetch data, quote a
-                price, or take an action. Routing between steps is a fixed rule,
-                never the model's choice, and unsafe structure is rejected
-                before it can run. Over time the optimizer watches live behavior
-                and compiles repeated model work into deterministic flows —
-                human-approved, replay-validated, instantly reversible — so the
-                application gets cheaper and more deterministic with use.
+                Every application is split in two: explicit flows own the facts, the actions, and
+                the money — prices, lookups, routing, commitments; models own the language —
+                interpreting, phrasing, proposing. The AI has no tools: it cannot fetch data, quote
+                a price, or take an action. Routing between steps is a fixed rule, never the model's
+                choice, and unsafe structure is rejected before it can run. Over time the optimizer
+                watches live behavior and compiles repeated model work into deterministic flows —
+                human-approved, replay-validated, instantly reversible — so the application gets
+                cheaper and more deterministic with use.
               </p>
-              <ScreenshotSlot
-                src="/images/platform/example-flow.png"
-                alt="Deterministic where it matters, generative where it's wanted."
-              />
             </div>
           </Reveal>
 
@@ -100,10 +83,9 @@ const DOCS_URL = "https://docs.tai42.ai";
                 Private tenant — or your own infrastructure.
               </h3>
               <p class="text-charcoal/70 leading-relaxed">
-                A dedicated, EU-hosted tenant your team operates; or the
-                open-source runtime on your own machines. Your AI keys, any
-                model provider, swappable per step. Your data stays in your
-                tenant or your environment.
+                A dedicated, EU-hosted tenant your team operates; or the open-source runtime on your
+                own machines. Your AI keys, any model provider, swappable per step. Your data stays
+                in your tenant or your environment.
               </p>
             </div>
           </Reveal>
@@ -111,15 +93,21 @@ const DOCS_URL = "https://docs.tai42.ai";
           <!-- 3 -->
           <Reveal delay={200}>
             <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-8 h-full">
-              <h3 class="text-xl font-bold text-black mb-3">
-                Always on our open-source runtime.
-              </h3>
+              <h3 class="text-xl font-bold text-black mb-3">Always on our open-source runtime.</h3>
               <p class="text-charcoal/70 leading-relaxed">
-                The engine underneath is public — read the code, run it, extend
-                it. BabelDag is the hosted platform and enterprise layer built
-                on it — never a different core.
-                (→ <a href="/open-source/" class="font-medium text-crimson hover:text-burgundy transition-colors">/open-source</a>
-                · → <a href={DOCS_URL} class="font-medium text-crimson hover:text-burgundy transition-colors">Docs</a>)
+                The engine underneath is public — read the code, run it, extend it. BabelDag is the
+                hosted platform and enterprise layer built on it — never a different core. (→
+                <a
+                  href="/open-source/"
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >/open-source</a
+                >
+                · →
+                <a
+                  href={DOCS_URL}
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >Docs</a
+                >)
               </p>
             </div>
           </Reveal>
@@ -127,19 +115,12 @@ const DOCS_URL = "https://docs.tai42.ai";
           <!-- 4 -->
           <Reveal delay={250}>
             <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-8 h-full">
-              <h3 class="text-xl font-bold text-black mb-3">
-                The visual builder.
-              </h3>
+              <h3 class="text-xl font-bold text-black mb-3">The visual builder.</h3>
               <p class="text-charcoal/70 leading-relaxed">
-                Build and change applications as configuration you keep —
-                guardrails in place, every flow versioned, every change
-                reviewable, rollback instant. Swap the model; keep the flows. No
-                vendor holds your business logic, including us.
+                Build and change applications as configuration you keep — guardrails in place, every
+                flow versioned, every change reviewable, rollback instant. Swap the model; keep the
+                flows. No vendor holds your business logic, including us.
               </p>
-              <ScreenshotSlot
-                src="/images/platform/visual-builder.png"
-                alt="the visual builder — guardrails, versioned flows, instant rollback"
-              />
             </div>
           </Reveal>
 
@@ -150,30 +131,26 @@ const DOCS_URL = "https://docs.tai42.ai";
                 Audit and observability, by construction.
               </h3>
               <p class="text-charcoal/70 leading-relaxed">
-                Every action traced, every flow versioned, every decision
-                attributable — not an add-on, but the way the engine records
-                reality. See what each application actually did: which step ran,
-                which model was asked, which human decided, what moved.
+                Every action traced, every flow versioned, every decision attributable — not an
+                add-on, but the way the engine records reality. See what each application actually
+                did: which step ran, which model was asked, which human decided, what moved.
               </p>
-              <ScreenshotSlot
-                src="/images/platform/audit-observability.png"
-                alt="Audit and observability, by construction."
-              />
             </div>
           </Reveal>
 
           <!-- 6 -->
           <Reveal delay={350}>
             <div class="bg-white rounded-xl border border-gray-200 p-6 lg:p-8 h-full">
-              <h3 class="text-xl font-bold text-black mb-3">
-                Live in weeks, not quarters.
-              </h3>
+              <h3 class="text-xl font-bold text-black mb-3">Live in weeks, not quarters.</h3>
               <p class="text-charcoal/70 leading-relaxed">
-                Applications ship as configuration on the platform, not product
-                code — which is why an engagement is short and what you keep is
-                a running application. Acceptance criteria you verify yourself;
-                a license only if you keep it.
-                (→ <a href="/method/" class="font-medium text-crimson hover:text-burgundy transition-colors">/method</a>)
+                Applications ship as configuration on the platform, not product code — which is why
+                an engagement is short and what you keep is a running application. Acceptance
+                criteria you verify yourself; a license only if you keep it. (→
+                <a
+                  href="/method/"
+                  class="font-medium text-crimson hover:text-burgundy transition-colors"
+                  >/method</a
+                >)
               </p>
             </div>
           </Reveal>
@@ -185,16 +162,13 @@ const DOCS_URL = "https://docs.tai42.ai";
     <section class="bg-white py-20 lg:py-24">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">
-            Getting started
-          </h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-black mb-6">Getting started</h2>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            Enterprise pricing, sized to your tenant and usage — talk to us. The
-            production readiness report is free: we assess your demo and your integration
-            surface, and you leave with a written report whether or not we work
-            together. No self-serve: the platform ships inside an engagement or
-            a guided onboarding, because production systems deserve a running
-            start.
+            Enterprise pricing, sized to your tenant and usage — talk to us. The production
+            readiness report is free: we assess your demo and your integration surface, and you
+            leave with a written report whether or not we work together. No self-serve: the platform
+            ships inside an engagement or a guided onboarding, because production systems deserve a
+            running start.
           </p>
         </Reveal>
       </div>
@@ -205,11 +179,17 @@ const DOCS_URL = "https://docs.tai42.ai";
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p class="text-lg text-charcoal/70 leading-relaxed">
-            Looking for something free to try? Our open-source runtime is public
-            (→ <a href="/open-source/" class="font-medium text-crimson hover:text-burgundy transition-colors">/open-source</a>).
-            If you're a builder who serves clients, join the founding waitlist
-            (→ <a href="/builders/" class="font-medium text-crimson hover:text-burgundy transition-colors">/builders</a>).
-            The platform itself is for teams already in production.
+            Looking for something free to try? Our open-source runtime is public (→
+            <a
+              href="/open-source/"
+              class="font-medium text-crimson hover:text-burgundy transition-colors"
+              >/open-source</a
+            >). If you're a builder who serves clients, join the founding waitlist (→
+            <a
+              href="/builders/"
+              class="font-medium text-crimson hover:text-burgundy transition-colors"
+              >/builders</a
+            >). The platform itself is for teams already in production.
           </p>
         </Reveal>
       </div>
