@@ -14,7 +14,7 @@ export const prerender = true;
 
 <BaseLayout
   title="Privacy — tai42"
-  description="A static site with no accounts, no cookies, and no forms. It collects aggregate page statistics, and whatever you choose to write to us."
+  description="A static site with no accounts, no cookies, and no forms. It collects aggregate page statistics, and whatever you choose to write to us. The tai42 plugin for Claude Code sends us nothing."
 >
   <NavBar />
   <main id="main-content">
@@ -23,7 +23,7 @@ export const prerender = true;
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-black mb-8">
-            Your data is yours.<br />Here is exactly what this site collects.
+            Your data is yours.<br />Here is exactly what this site and our Claude Code plugin collect.
           </h1>
         </Reveal>
 
@@ -143,15 +143,55 @@ export const prerender = true;
         </Reveal>
         <Reveal delay={100}>
           <p class="text-charcoal/70 leading-relaxed max-w-3xl">
-            This policy covers this website only. The open-source runtime runs
-            entirely on your own infrastructure when you self-host it, and makes
-            no phone-home to us — your prompts, payloads, and data never reach
-            our servers, because there is no server of ours in that path. The
-            hosted BabelDag platform is the other case: it runs in a private,
-            dedicated, EU-hosted tenant your team operates, and what it
-            processes there is governed by the agreement covering that tenant,
-            not by this policy.
+            This policy covers this website and the tai42 plugin for Claude Code
+            only. The open-source runtime runs entirely on your own
+            infrastructure when you self-host it, and makes no phone-home to us
+            — your prompts, payloads, and data never reach our servers, because
+            there is no server of ours in that path. The hosted BabelDag
+            platform is the other case: it runs in a private, dedicated,
+            EU-hosted tenant your team operates, and what it processes there is
+            governed by the agreement covering that tenant, not by this policy.
           </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <!-- The Claude Code plugin — its listing links to this anchor -->
+    <section id="claude-code-plugin" class="bg-white py-20 lg:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <h2 class="text-2xl sm:text-3xl font-bold text-black mb-6">The tai42 plugin for Claude Code</h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <div class="text-charcoal/70 leading-relaxed max-w-3xl">
+            <p>The plugin connects Claude Code to a tai42 server that you choose.</p>
+            <ul class="my-6 space-y-3 list-disc pl-5">
+              <li>
+                <strong class="font-semibold text-black">What it asks
+                for:</strong> the address of your server, and an API key if you
+                use one.
+              </li>
+              <li>
+                <strong class="font-semibold text-black">Where it goes:</strong>
+                your key and your requests go only to the server you entered,
+                and to wherever that server redirects them. If you sign in with
+                the browser, you do that on that server's own sign-in page, or
+                with the sign-in provider it uses, for example Google.
+              </li>
+              <li>
+                <strong class="font-semibold text-black">What we get:</strong>
+                nothing from the plugin: it sends no data to us, and it counts no
+                usage. Once it is in Claude's directory, Anthropic shows us
+                totals, such as how many people use it and how often it fails.
+              </li>
+              <li>
+                <strong class="font-semibold text-black">Who runs the
+                server:</strong> whoever runs it decides what it stores. If that
+                isn't you, ask them.
+              </li>
+            </ul>
+            <p>If we host your server for you, your agreement with us applies.</p>
+          </div>
         </Reveal>
         <Reveal delay={200}>
           <p class="mt-6 text-charcoal/70 leading-relaxed max-w-3xl">
