@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@tai42/lint": "0.1.0",
+    "@tai42/lint": "0.2.0",
     "@types/node": "24.19.5",
     "astro-eslint-parser": "3.2.0",
     "eslint": "10.17.0",
